@@ -36,3 +36,4 @@ while len(data) > 0:
     i = data.index(val)
     data = data[:i] + data[i+1:]
     current = val
+print("Part 2:", part2)
