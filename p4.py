@@ -6,25 +6,25 @@ codes = open(FNAME).read().splitlines()
 # padding the tail with '?'
 # eg chunks('abcdefghijk', 3) == ['abc', 'def', 'ghi', 'jk?'] 
 def chunks(code, size):
-    results = [[]]
-    for c in code:
-        if len(results[-1]) < size:
-            results[-1].append(c)
-        else:
-            results.append([c])
+    results = [code[i:i+size] for i in range(0, len(code), size)]
     while len(results[-1]) < size:
-        results[-1].append("?")
+        results[-1] += '?'
     return results
    
 # returns true if all patterns in a list are compatible
 # keeping in mind that "?" matches anything
 # eg all_match(['abc', 'abc', 'abc']) == True
 #    all_match(['abc', 'abc', 'abd']) == False
-#    all_match(['ab?', 'a?c', '?bc']) == True
+#    all_match(['ab?', 'a?c', '?bc']) == True]
+# this approach is somewhat inefficient:
+# doesn't abandon the effort as soon as mismatch is found
+# for a particular i
+# should be extremely minor effect for our input sizes, though
 def all_match(chunks):
     for i in range(len(chunks[0])):
-        x = set(chunk[i] for chunk in chunks)
-        if len(x) > 2 or len(x) > 1 and '?' not in x:
+        # find the set of all non ? values at index i in any chunk
+        values = set(chunk[i] for chunk in chunks if chunk[i] != '?')
+        if len(values) > 1:
             return False
     return True
 
