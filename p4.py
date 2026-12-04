@@ -41,3 +41,64 @@ print("Part 1:", part1)
 code = ''.join(codes)
 part2 = shortest(code)
 print("Part 2:", part2)
+
+# second approach: faster, but more convoluted and error-prone to code
+# took me almost an hour to tweak
+# basic idea: save time by not actually creating new lists
+# and instead examining the original string
+# also, abandon an attempt as soon as it's fruitless
+def shortest(code):
+    
+    # loop over possible sizes to attempt, starting at 1
+    for size in range(1, len(code)):
+        # figure out if this size is compatible with the 1st character
+        # ie if indices 0, size, size * 2, size * 3
+        # all contain matching values (equal or wildcard ?)
+        failure = False
+        target = code[0]
+        for i in range(size, len(code), size):
+            # if we started with a wildcard, the first non-wildcard will be come the target
+            if target == '?':
+                target = code[i]
+            # otherwise, the new character better be a wildcard or the same as the target
+            elif code[i] != '?' and code[i] != target:
+                failure = True
+                break
+        # if this size isn't compatible with the first character, move on to the next size
+        if failure:
+            continue
+            
+        # OK, we've found a size that's compatible with the first character,
+        # now, see if it's compatible with all the *other* characters
+        # in a similar fashion
+        # check indices 1, 1 + size, 1 + 2 * size, ... to make sure they match
+        # then indices  2, 2 + size, 2 + 2 * size, ...
+        # if they all end up matching, we've succeeded in finding the minimal size!
+        # otherwise, move on to the next candidate size
+        for i in range(1, size):
+            target = code[i]
+            for j in range(i + size, len(code), size):
+                if target == '?':
+                    target = code[j]
+                elif code[j] != '?' and code[j] != target:
+                    failure = True
+                    break
+            # as soon as a single mismatch is found there's no point to keep looking
+            if failure:
+                break
+                    
+        if failure:
+            continue
+            
+        return size
+    
+    # some codes have no opportunity for repetition,
+    # and must simply be coded character by character in full
+    return len(code)
+
+part1 = sum(shortest(code) for code in codes)
+print("Part 1:", part1)
+
+code = ''.join(codes)
+part2 = shortest(code)
+print("Part 2:", part2)
