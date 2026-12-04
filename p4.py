@@ -1,6 +1,6 @@
 FNAME = "in4.txt"
     
-data = open(FNAME).read().splitlines()
+codes = open(FNAME).read().splitlines()
 
 # split up a code string into chunks of a particular size
 # padding the tail with '?'
@@ -34,10 +34,10 @@ def shortest(code):
         if all_match(chunks(code, size)):
             return size
     return len(code)
- 
-part1 = sum(shortest(code) for code in data)
+
+part1 = sum(shortest(code) for code in codes)
 print("Part 1:", part1)
 
-code = ''.join(data)
+code = ''.join(codes)
 part2 = shortest(code)
 print("Part 2:", part2)
