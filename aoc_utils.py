@@ -1,3 +1,5 @@
+from collections import deque
+
 UP = (0, -1)
 DOWN = (0, 1)
 LEFT = (-1, 0)
@@ -84,7 +86,25 @@ def powerset(set_list):
         return [[]]
     subpowerset = powerset(set_list[1:])
     return [[set_list[0]] + s for s in subpowerset] + subpowerset
-    
+
+# find all pairs shortest paths in an adjacency-list graph (dict name->list)
+# perpaps (?) inefficient to just run BFS from every node, but it's clean   
+# returns a 2d dict such that distances[a][b] is the distance from a to b
+# see also aoc2026/p6.py for a method to selectively compute for just
+# particular nodes to speed things up quite a bit
+def apsp(graph): 
+    distances = {}
+    for node in graph:
+        distances[node] = {node: 0}
+        expandq = deque([node])
+        while expandq:
+            current = expandq.popleft()
+            for neighbor in graph[current]:
+                if neighbor not in distances[node]:
+                    distances[node][neighbor] = distances[node][current] + 1
+                    expandq.append(neighbor)
+    return distances
+                
 # handy functions to remember:
 # rfind to find the rightmost (index) of a substring
 # math.prod to find the product of an iterable
