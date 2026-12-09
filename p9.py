@@ -105,6 +105,7 @@ def get_cost(grid):
 # returns True if any changes have been made
 # this would probably be way more efficient 
 # if we immediately checked neighbors (rather than re-scanning the entire grid)
+# update: tried it, and didn't actually seem to make any notable difference
 def update(grid):
 
     changed = False
