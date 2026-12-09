@@ -262,4 +262,3 @@ while changed:
 part2 = get_cost(grid)
 print("Part 2:", part2)
 
-breakpoint()
